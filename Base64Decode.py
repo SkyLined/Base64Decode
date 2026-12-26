@@ -19,7 +19,7 @@ if __name__ == "__main__":
   sb0Key = None;
   for sArgument in sys.argv[1:]:
     if sArgument in ["--help", "-h", "-?", "/help", "/h", "/?"]:
-      print("Usage: Base64Decode [input file] [output file] [--debug] [--key[=<65 chars>]]");
+      print("Usage: Base64Decode [input file or Base64 data] [output file] [--debug] [--key[=<65 chars>]]");
       sys.exit(guExitCodeSuccess);
     elif sArgument == "--debug":
       bDebug = True;
@@ -41,13 +41,15 @@ if __name__ == "__main__":
       "Key must be 65 characters, not %d" % len(sb0Key);
   
   if sInputFilePath:
-    try:
-      oInputFile = open(sys.argv[1], "rb");
-      sbBase64EncodedData = oInputFile.read();
-      oInputFile.close();
-    except:
-      print("Cannot read from input file %s!" % sys.argv[1]);
-      sys.exit(guExitCodeCannotReadFromFileSystem);
+    if os.path.isfile(sInputFilePath):
+      try:
+        with open(sys.argv[1], "rb") as oInputFile:
+          sbBase64EncodedData = oInputFile.read();
+      except:
+        print("Cannot read from input file %s!" % sys.argv[1]);
+        sys.exit(guExitCodeCannotReadFromFileSystem);
+    else:
+      sbBase64EncodedData = bytes(sInputFilePath, "utf-8");
     sbDecodedData = fsbBase64Decode(sbBase64EncodedData, sb0Key = sb0Key, bDebug = bDebug);
     if sOutputFilePath:
       try:

@@ -38,7 +38,8 @@ try:
       def fStatus(*txArguments, **dxArguments):
         pass;
 
-  pass; # No tests implemented  
+  from fTestCommandLine import fTestCommandLine;
+  fTestCommandLine();
 except Exception as oException:
   if m0DebugOutput:
     m0DebugOutput.fTerminateWithException(oException, guExitCodeInternalError, bShowStacksForAllThread = True);
